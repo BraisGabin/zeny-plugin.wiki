@@ -35,9 +35,15 @@ CREATE TABLE IF NOT EXISTS `storage` (
 * `attribute` if the item is broken or not. 0 => no broken, 1 => broken
 * `card0`, `card1`, `card2`, `card3` this values have diferent usages:
  * The id of the cards in those slots.
+ * If `card0` is equal to 254 or 255 then we have "handmade" potions or weapons.
+   * To know the "craftsman" id use this formula: `card3 * 2^16 + card2`.
+    * To know how "very" strong is a weapon: `floor(card1 / 1280)`.
+    * To know the weapon element: `card1 % 1280` you can see the map index-element [here][element].
  * Researching more usages...
 * `expire_time` 0 implies that the item never expires.
  * Researching what means other values...
 * `bound` if the item is bounded or not. 0 implies that the item is not bounded.
  * Researching what means other values...
 * `unique_id` a unique_id to track this item while it moves in the database.
+
+ [element]: https://github.com/rathena/FluxCP/blob/5ec2229324510beffff3aae78170486fa7738017/config/elements.php
